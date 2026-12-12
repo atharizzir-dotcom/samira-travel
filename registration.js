@@ -9,18 +9,22 @@ const packageSelect = document.getElementById("regPackage");
 const registrationMessage = document.getElementById("registrationMessage");
 const registrationSubmit = document.getElementById("registrationSubmit");
 
+const SAMIRA_WHATSAPP = "6282299921987";
+
+let registrationPackages = [];
+
+// MEMUAT PAKET UMRAH
 async function loadRegistrationPackages() {
   packageSelect.innerHTML =
     '<option value="">Memuat pilihan paket...</option>';
 
   const { data, error } = await registrationClient
     .from("packages")
-    .select("id, name")
+    .select("*")
     .eq("is_published", true);
 
   if (error) {
-    console.error("ERROR PAKET:", error.message, error.details, error.code);
-
+    console.error("ERROR PAKET:", error);
     packageSelect.innerHTML =
       '<option value="">Paket gagal dimuat</option>';
     return;
@@ -31,6 +35,8 @@ async function loadRegistrationPackages() {
       '<option value="">Belum ada paket tersedia</option>';
     return;
   }
+
+  registrationPackages = data;
 
   packageSelect.innerHTML =
     '<option value="">Pilih paket Umrah</option>';
@@ -43,54 +49,122 @@ async function loadRegistrationPackages() {
   });
 }
 
-registrationForm.addEventListener("submit", async (event) => {
+// FORMAT TANGGAL DAN WAKTU WIB
+function getBookingDateTime() {
+  const now = new Date();
+
+  const date = new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(now);
+
+  const time = new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).format(now);
+
+  return {
+    date,
+    time: time.replace(".", ":") + " WIB"
+  };
+}
+
+// FORMAT HARGA
+function formatPrice(value) {
+  if (value === null || value === undefined || value === "") {
+    return "Hubungi admin untuk informasi harga";
+  }
+
+  if (typeof value === "number" || !isNaN(Number(value))) {
+    return new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0
+    }).format(Number(value));
+  }
+
+  return String(value);
+}
+
+// TOMBOL PENDAFTARAN WHATSAPP
+registrationForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const fullName = document.getElementById("regName").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const phone = document.getElementById("regPhone").value.trim();
   const packageId = packageSelect.value;
-  const notes = document.getElementById("regNotes").value.trim();
 
-  if (!fullName || !phone || !packageId) {
+  if (!packageId) {
     registrationMessage.textContent =
-      "Mohon lengkapi nama, nomor WhatsApp, dan paket.";
+      "Silakan pilih paket Umrah terlebih dahulu.";
     registrationMessage.className = "error";
     return;
   }
 
-  registrationSubmit.disabled = true;
-  registrationSubmit.textContent = "Mengirim...";
+  const selectedPackage = registrationPackages.find(
+    item => String(item.id) === String(packageId)
+  );
 
-  try {
-    const { error } = await registrationClient
-      .from("registrations")
-      .insert({
-        full_name: fullName,
-        email: email || null,
-        phone,
-        package_id: packageId,
-        notes: notes || null
-      });
-
-    if (error) throw error;
-
+  if (!selectedPackage) {
     registrationMessage.textContent =
-      "Pendaftaran berhasil dikirim. Terima kasih telah menghubungi SAMIRA TRAVEL.";
-    registrationMessage.className = "success";
-    registrationForm.reset();
-
-  } catch (error) {
-    console.error("Pendaftaran gagal:", error.message);
-
-    registrationMessage.textContent =
-      "Pendaftaran belum berhasil dikirim. Silakan coba kembali.";
+      "Paket tidak ditemukan. Silakan muat ulang halaman.";
     registrationMessage.className = "error";
-
-  } finally {
-    registrationSubmit.disabled = false;
-    registrationSubmit.textContent = "Kirim Pendaftaran";
+    return;
   }
+
+  const booking = getBookingDateTime();
+
+  const packageName = selectedPackage.name || "Paket Umrah";
+
+  const description =
+    selectedPackage.description || "Belum ada keterangan";
+
+  const price = formatPrice(selectedPackage.price);
+
+  const facilities =
+    selectedPackage.facilities ||
+    "Silakan tanyakan kepada tim SAMIRA TRAVEL";
+
+  const message = [
+    "Assalamualaikum Kak, saya ingin memesan paket Umrah SAMIRA TRAVEL.",
+    "",
+    "INFORMASI PEMESANAN",
+    `Tanggal Pemesanan: ${booking.date}`,
+    `Waktu Pemesanan: ${booking.time}`,
+    "",
+    "DETAIL PAKET PERJALANAN",
+    `Nama Paket: ${packageName}`,
+    `Deskripsi: ${description}`,
+    `Harga: ${price}`,
+    `Fasilitas: ${facilities}`,
+    "",
+    "Mohon informasi lebih lanjut mengenai pemesanan paket ini.",
+    "Terima kasih."
+  ].join("\n");
+
+  const whatsappUrl =
+    `https://wa.me/${SAMIRA_WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+  registrationSubmit.disabled = true;
+  registrationSubmit.textContent = "Membuka WhatsApp...";
+
+  registrationMessage.textContent =
+    "Mengarahkan ke WhatsApp...";
+
+  registrationMessage.className = "success";
+
+  const whatsappWindow = window.open(whatsappUrl, "_blank");
+
+  if (!whatsappWindow) {
+    window.location.href = whatsappUrl;
+  }
+
+  registrationSubmit.disabled = false;
+  registrationSubmit.innerHTML =
+    'Lanjut WhatsApp <span>→</span>';
 });
 
+// JALANKAN
 loadRegistrationPackages();

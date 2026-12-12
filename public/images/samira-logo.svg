@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 132" role="img" aria-labelledby="title">
+<title id="title">SAMIRA TRAVEL</title>
+<defs>
+ <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8edce0"/><stop offset="1" stop-color="#159b9b"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#256d88"/><stop offset="1" stop-color="#174a68"/></linearGradient>
+</defs>
+<g transform="translate(8 8)">
+ <path d="M58 4C27 4 7 28 7 59v53h102V59C109 28 89 4 58 4Z" fill="none" stroke="url(#a)" stroke-width="5"/>
+ <path d="M25 111V62c0-20 13-35 33-35s33 15 33 35v49" fill="#e8f9fb" stroke="#2b8fa0" stroke-width="2"/>
+ <path d="M36 67h44v44H36z" fill="url(#b)"/>
+ <path d="M36 67l22-12 22 12-22 12z" fill="#8bd8d8"/>
+ <path d="M36 67v8l22 12 22-12v-8L58 79z" fill="#1c647f"/>
+ <path d="M58 79v32" stroke="#d9ffff" stroke-width="2" opacity=".8"/>
+ <path d="M17 115h82" stroke="#159b9b" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="58" cy="15" r="3" fill="#159b9b"/>
+</g>
+<g transform="translate(132 0)">
+ <text x="0" y="66" fill="#174a68" font-family="Georgia,serif" font-size="42" letter-spacing="2">SAMIRA</text>
+ <text x="3" y="96" fill="#159b9b" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="8">TRAVEL</text>
+ <path d="M4 108h224" stroke="#8edce0" stroke-width="2"/>
+</g>
+</svg>

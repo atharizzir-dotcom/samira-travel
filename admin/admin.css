@@ -1325,3 +1325,84 @@ body{font-family:"DM Sans",sans-serif!important;background:#f3f9fc!important;col
 @media(max-width:900px){.dashboard-layout{grid-template-columns:1fr!important}.sidebar{position:relative!important;height:auto!important}.sidebar-nav{display:flex!important;flex-wrap:wrap}.dashboard-main{padding:28px 20px!important}}
 @media(max-width:600px){.dashboard-stats{grid-template-columns:1fr!important}.welcome-panel{grid-template-columns:1fr!important}.welcome-decoration{display:none!important}.dashboard-header,.section-title{align-items:flex-start!important;flex-direction:column!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* =========================================================
+   SAMIRA ADMIN — AQUA CONTROL ROOM
+   ========================================================= */
+:root{--navy:#174a68;--blue:#79c9dc;--cream:#f5fbfc;--gold:#d3b77c;--text:#31566a;--muted:#718d9b;--white:#fff;--line:#d9edf1;--aqua:#159b9b}
+body{background:#f3fafc!important;color:#31566a!important;font-family:"DM Sans",sans-serif!important}
+.dashboard-layout{display:grid!important;grid-template-columns:258px minmax(0,1fr)!important;background:#f3fafc!important}
+.sidebar{position:sticky!important;top:0!important;height:100vh!important;width:auto!important;background:linear-gradient(180deg,#14516d,#0d7880)!important;padding:28px 19px!important;box-shadow:8px 0 35px rgba(25,107,125,.08)!important}
+.sidebar-logo{width:170px!important;max-height:62px!important;object-fit:contain!important;filter:none!important}
+.sidebar-brand small{color:#b7e9e9!important;letter-spacing:2px!important}
+.sidebar-divider{border-color:#ffffff2b!important}
+.sidebar-label{color:#a8e4e2!important;letter-spacing:2px!important}
+.sidebar-nav{gap:7px!important}
+.sidebar-nav a{border-radius:12px!important;color:#e1f5f5!important;padding:13px 12px!important}
+.sidebar-nav a:hover,.sidebar-nav a.active{background:#ffffff20!important;color:#fff!important;transform:translateX(3px)}
+.sidebar-nav a.active .nav-indicator{background:#9df0e7!important}
+.nav-indicator{background:#a8e4e2!important}
+.sidebar-bottom{border-color:#ffffff30!important}
+.sidebar-information,.sidebar-information small{color:#e6f8f8!important}
+#logoutButton{border:1px solid #ffffff55!important;border-radius:999px!important;background:#ffffff12!important;color:#fff!important}
+#logoutButton:hover{background:#ffffff25!important}
+.dashboard-main{padding:clamp(25px,4vw,58px)!important;max-width:1650px!important}
+.dashboard-header{border-color:#dceef1!important;margin-bottom:30px!important}
+.dashboard-eyebrow,.section-title>div>p{color:#159b9b!important;letter-spacing:2px!important}
+.dashboard-header h1,.section-title h2{color:#174a68!important;font-family:"Playfair Display",Georgia,serif!important;font-weight:500!important}
+.dashboard-subtitle,.section-title small{color:#718d9b!important}
+.operator-profile{border:1px solid #dceef1!important;border-radius:15px!important;background:#fff!important;box-shadow:0 8px 28px rgba(25,107,125,.06)!important}
+.profile-avatar{background:#e3f6f7!important;color:#087d83!important;border-radius:12px!important}
+.profile-information strong{color:#174a68!important}
+.profile-information small{color:#718d9b!important}
+.welcome-panel{border:0!important;border-radius:25px!important;background:linear-gradient(115deg,#dff5f7,#b9e8eb 62%,#d9f4f6)!important;padding:clamp(28px,4vw,50px)!important;box-shadow:0 18px 50px rgba(25,107,125,.09)!important}
+.welcome-label{color:#159b9b!important;letter-spacing:2px!important}
+.welcome-panel h2{color:#174a68!important;font-family:"Playfair Display",Georgia,serif!important;font-weight:500!important}
+.welcome-panel p{color:#557d8c!important}
+.welcome-button{background:#159b9b!important;color:#fff!important;border-radius:999px!important;padding:13px 20px!important}
+.welcome-button:hover{background:#087d83!important}
+.welcome-decoration{border-color:#ffffffa8!important;background:#ffffff55!important}
+.decoration-content{color:#167e88!important}
+.dashboard-stats{gap:16px!important;margin:24px 0 38px!important}
+.stat-card{border:1px solid #dceef1!important;border-radius:18px!important;background:#fff!important;box-shadow:0 12px 35px rgba(25,107,125,.06)!important;padding:24px!important}
+.stat-top span,.stat-card small{color:#718d9b!important}
+.stat-icon{background:#e5f7f8!important;color:#159b9b!important;border-radius:10px!important}
+.stat-card>strong{color:#174a68!important;font-family:"Playfair Display",Georgia,serif!important}
+.dashboard-section{border-top:1px solid #dceef1!important;background:transparent!important;padding:27px 0!important;margin:24px 0!important}
+.section-title button,.form-actions button,#savePackageButton{background:#159b9b!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:12px 18px!important}
+.section-title button:hover,#savePackageButton:hover{background:#087d83!important}
+#packageFormContainer,.package-form,.empty-panel,#packageList,#registrationsList{background:#fff!important;border:1px solid #dceef1!important;border-radius:18px!important;box-shadow:0 12px 35px rgba(25,107,125,.05)!important}
+.package-form{padding:26px!important}
+.package-form h3{color:#174a68!important;font-family:"Playfair Display",Georgia,serif!important}
+.package-form input,.package-form textarea,.package-form select,#loginForm input{background:#f8fcfd!important;border:1px solid #d7e9ed!important;border-radius:11px!important;color:#31566a!important}
+.package-form input:focus,.package-form textarea:focus,#loginForm input:focus{border-color:#48b8bc!important;box-shadow:0 0 0 4px rgba(72,184,188,.13)!important}
+#cancelPackageButton,.form-actions button[type=button]{background:#e8f7f8!important;color:#247084!important}
+.package-list{gap:16px!important}
+.package-list article{border:1px solid #dceef1!important;border-radius:16px!important;box-shadow:0 8px 25px rgba(25,107,125,.05)!important}
+.package-list article h3{color:#174a68!important}
+.package-list article p{color:#718d9b!important}
+.package-list article small{background:#e5f7f8!important;color:#087d83!important}
+.registration-list{border:1px solid #dceef1!important;border-radius:16px!important}
+.registration-list th{background:#eaf8fa!important;color:#3b7183!important}
+.registration-list td{border-color:#eaf2f4!important;color:#587987!important}
+.registration-list select{border:1px solid #d7e9ed!important;border-radius:9px!important}
+.dashboard-footer{border-color:#dceef1!important}
+.dashboard-footer span{color:#174a68!important}
+.dashboard-footer p{color:#819ba6!important}
+/* Operator login gets the same new identity */
+.login-layout{background:#f2fafc!important;grid-template-columns:1.05fr .95fr!important}
+.login-visual{background:linear-gradient(135deg,rgba(9,91,111,.62),rgba(17,156,157,.22)),url("https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1600&q=85") center/cover no-repeat!important}
+.visual-overlay{background:linear-gradient(135deg,rgba(12,91,111,.25),rgba(21,155,155,.12))!important}
+.visual-label{color:#c8ffff!important}
+.visual-content h1{font-family:"Playfair Display",Georgia,serif!important}
+.login-panel{background:linear-gradient(135deg,#effafd,#fff)!important}
+.login-box h2{color:#174a68!important;font-family:"Playfair Display",Georgia,serif!important}
+.login-eyebrow{color:#159b9b!important}
+.login-description,.security-note{color:#718d9b!important}
+#loginForm label{color:#315c70!important}
+#loginForm input{padding:14px 15px!important}
+#loginButton{background:linear-gradient(110deg,#118c96,#28b3b2)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:15px!important}
+#loginButton:hover{background:#087d83!important}
+.back-home{border-radius:999px!important}
+@media(max-width:900px){.dashboard-layout{grid-template-columns:1fr!important}.sidebar{position:relative!important;height:auto!important}.dashboard-main{padding:25px 18px!important}.login-layout{grid-template-columns:1fr!important}}
+@media(max-width:650px){.sidebar-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.dashboard-stats{grid-template-columns:1fr!important}.welcome-panel{padding:25px 21px!important}.welcome-decoration{display:none!important}.dashboard-header,.section-title{align-items:flex-start!important;flex-direction:column!important}.login-visual{min-height:310px!important}}

@@ -4,110 +4,173 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102d46">
   <title>Dashboard Operator | SAMIRA TRAVEL</title>
 
   <link rel="stylesheet" href="admin.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
 <div class="dashboard-layout">
 
+  <!-- SIDEBAR -->
   <aside class="sidebar">
-  <div class="sidebar-brand">
-  <img
-    src="../public/images/LOGO_SAMIRA_TRAVEL_vyfsb0.png"
-    alt="Logo SAMIRA TRAVEL"
-    class="sidebar-logo"
-  >
-  <small>TRAVEL MANAGEMENT</small>
-</div>
+
+    <div class="sidebar-brand">
+      <img
+        src="../public/images/LOGO_SAMIRA_TRAVEL_vyfsb0.png"
+        alt="Logo SAMIRA TRAVEL"
+        class="sidebar-logo"
+      >
+      <small>TRAVEL MANAGEMENT</small>
+    </div>
+
+    <div class="sidebar-divider"></div>
 
     <p class="sidebar-label">MENU UTAMA</p>
 
     <nav class="sidebar-nav">
-      <a href="dashboard.html" class="active">Dashboard</a>
-      <a href="#packages">Kelola Paket</a>
-      <a href="#registrations">Pendaftaran</a>
-      <a href="#media">Media</a>
-      <a href="#operators">Manajemen Operator</a>
+      <a href="dashboard.html" class="active">
+        <span class="nav-indicator"></span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#packages">
+        <span class="nav-indicator"></span>
+        <span>Kelola Paket</span>
+      </a>
+      <a href="#registrations">
+        <span class="nav-indicator"></span>
+        <span>Pendaftaran</span>
+      </a>
+      <a href="#media">
+        <span class="nav-indicator"></span>
+        <span>Media Perjalanan</span>
+      </a>
+      <a href="#operators">
+        <span class="nav-indicator"></span>
+        <span>Manajemen Operator</span>
+      </a>
     </nav>
 
     <div class="sidebar-bottom">
-      <p>PORTAL ADMINISTRASI</p>
-      <button id="logoutButton" type="button">Keluar</button>
+      <div class="sidebar-information">
+        <span class="information-dot"></span>
+        <div>
+          <strong>Portal Administrasi</strong>
+          <small>SAMIRA TRAVEL</small>
+        </div>
+      </div>
+
+      <button id="logoutButton" type="button">
+        Keluar dari Dashboard
+      </button>
     </div>
+
   </aside>
 
+  <!-- MAIN CONTENT -->
   <main class="dashboard-main">
 
+    <!-- HEADER -->
     <header class="dashboard-header">
-      <div>
+
+      <div class="header-heading">
         <p class="dashboard-eyebrow">SAMIRA TRAVEL / MANAGEMENT</p>
-        <h1>Dashboard</h1>
+        <h1>Dashboard Overview</h1>
         <p class="dashboard-subtitle">
-          Pusat pengelolaan operasional SAMIRA TRAVEL.
+          Pusat kendali operasional dan pelayanan perjalanan Umrah.
         </p>
       </div>
 
       <div class="operator-profile">
         <div class="profile-avatar">ST</div>
-        <div>
+        <div class="profile-information">
           <strong>Operator</strong>
           <small>Memuat akun...</small>
         </div>
       </div>
+
     </header>
 
+    <!-- WELCOME -->
     <section class="welcome-panel">
-      <div>
-        <p>OPERATOR MANAGEMENT PORTAL</p>
-        <h2>Selamat Datang di SAMIRA TRAVEL.</h2>
-        <span>
-          Kelola informasi, paket perjalanan, dan pendaftaran dalam satu tempat.
-        </span>
+
+      <div class="welcome-content">
+        <span class="welcome-label">ASSALAMUALAIKUM</span>
+
+        <h2>Selamat Datang di<br>SAMIRA TRAVEL.</h2>
+
+        <p>
+          Kelola perjalanan ibadah, informasi paket, serta
+          pelayanan jamaah melalui satu sistem administrasi.
+        </p>
+
+        <a href="#packages" class="welcome-button">
+          Kelola Paket Umrah
+          <span>→</span>
+        </a>
       </div>
+
+      <div class="welcome-decoration">
+        <div class="decoration-circle circle-one"></div>
+        <div class="decoration-circle circle-two"></div>
+        <div class="decoration-content">
+          <span>سَمِيرَا</span>
+          <small>TRAVEL & UMRAH</small>
+        </div>
+      </div>
+
     </section>
 
+    <!-- STATISTICS -->
     <section class="dashboard-stats">
 
       <article class="stat-card">
-        <span>Total Paket</span>
+        <div class="stat-top">
+          <span>Total Paket</span>
+          <div class="stat-icon">01</div>
+        </div>
         <strong id="totalPackages">0</strong>
-        <small>Jumlah paket tersimpan</small>
+        <small>Paket perjalanan tersimpan</small>
       </article>
 
       <article class="stat-card">
-        <span>Pendaftaran</span>
+        <div class="stat-top">
+          <span>Pendaftaran</span>
+          <div class="stat-icon">02</div>
+        </div>
         <strong id="registrationCount">0</strong>
-        <small>Total data jamaah</small>
+        <small>Total data pendaftaran jamaah</small>
       </article>
 
       <article class="stat-card">
-        <span>Operator Aktif</span>
+        <div class="stat-top">
+          <span>Operator Aktif</span>
+          <div class="stat-icon">03</div>
+        </div>
         <strong>—</strong>
-        <small>Personel sistem</small>
+        <small>Personel sistem administrasi</small>
       </article>
 
     </section>
 
-    <!-- KELOLA PAKET -->
-
+    <!-- PACKAGES -->
     <section class="dashboard-section" id="packages">
 
       <div class="section-title">
         <div>
-          <p>PENGELOLAAN</p>
+          <p>PRODUCT MANAGEMENT</p>
           <h2>Kelola Paket Umrah</h2>
+          <small>Atur informasi dan publikasi paket perjalanan.</small>
         </div>
 
         <button type="button" id="addPackageButton">
-          Tambah Paket
+          + Tambah Paket
         </button>
       </div>
 
@@ -164,15 +227,14 @@
 
     </section>
 
-    <!-- PENDAFTARAN JAMAAH -->
-
+    <!-- REGISTRATIONS -->
     <section class="dashboard-section" id="registrations">
 
       <div class="section-title">
         <div>
-          <p>DATA JAMAAH</p>
+          <p>REGISTRATION MANAGEMENT</p>
           <h2>Pendaftaran Jamaah</h2>
-          <small>Daftar pendaftaran yang masuk ke SAMIRA TRAVEL.</small>
+          <small>Pantau dan kelola data pendaftaran yang masuk.</small>
         </div>
 
         <button type="button" id="refreshRegistrations">
@@ -190,13 +252,13 @@
     </section>
 
     <!-- MEDIA -->
-
     <section class="dashboard-section" id="media">
 
       <div class="section-title">
         <div>
-          <p>DOKUMENTASI</p>
+          <p>MEDIA MANAGEMENT</p>
           <h2>Media Perjalanan</h2>
+          <small>Dokumentasi dan konten visual SAMIRA TRAVEL.</small>
         </div>
       </div>
 
@@ -207,14 +269,14 @@
 
     </section>
 
-    <!-- MANAJEMEN OPERATOR -->
-
+    <!-- OPERATORS -->
     <section class="dashboard-section" id="operators">
 
       <div class="section-title">
         <div>
-          <p>AKSES SISTEM</p>
+          <p>USER ACCESS MANAGEMENT</p>
           <h2>Manajemen Operator</h2>
+          <small>Pengaturan personel dan akses sistem administrasi.</small>
         </div>
       </div>
 
@@ -224,6 +286,12 @@
       </div>
 
     </section>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+      <span>SAMIRA TRAVEL</span>
+      <p>Travel Management System · All Rights Reserved</p>
+    </footer>
 
   </main>
 

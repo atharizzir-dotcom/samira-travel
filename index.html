@@ -5,15 +5,100 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="SAMIRA TRAVEL - Temani perjalanan ibadah Umrah Anda dengan pelayanan yang nyaman dan terpercaya.">
-  <meta name="theme-color" content="#102d46">
+  <meta name="theme-color" content="#dff3fb">
 
-  <title>SAMIRA TRAVEL | Perjalanan Ibadah Penuh Makna</title>
+  <title>SAMIRA TRAVEL | Your Journey, Our Care</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+
+  <!-- NEWS TICKER STYLE -->
+  <style>
+    .news-ticker {
+      width: 100%;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(90deg, #102c46, #1b4564);
+      border-top: 1px solid rgba(198,166,107,.35);
+      border-bottom: 2px solid #c6a66b;
+      position: relative;
+      z-index: 5;
+    }
+
+    .ticker-label {
+      height: 100%;
+      padding: 0 25px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #c6a66b;
+      color: #102c46;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .ticker-window {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: samiraTicker 28s linear infinite;
+      will-change: transform;
+    }
+
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .ticker-group span {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 38px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .8px;
+      white-space: nowrap;
+    }
+
+    @keyframes samiraTicker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .news-ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @media (max-width: 600px) {
+      .news-ticker { height: 48px; }
+      .ticker-label {
+        padding: 0 13px;
+        font-size: 9px;
+      }
+      .ticker-group span {
+        padding: 0 20px;
+        font-size: 10px;
+      }
+      .ticker-track {
+        animation-duration: 23s;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -23,23 +108,18 @@
     <div class="nav-container">
 
       <a href="#beranda" class="brand">
-  <img
-    src="public/images/LOGO_SAMIRA_TRAVEL_vyfsb0.png"
-    alt="Logo SAMIRA TRAVEL"
-    class="brand-logo"
-  >
-</a>
+        <img src="public/images/LOGO_SAMIRA_TRAVEL_vyfsb0.png"
+          alt="Logo SAMIRA TRAVEL" class="brand-logo">
+      </a>
 
       <button class="menu-toggle" id="menuToggle"
-        aria-label="Buka menu navigasi"
-        aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
+        aria-label="Buka menu navigasi" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
 
       <nav class="nav-links" id="navLinks">
         <a href="#beranda">Beranda</a>
+        <a href="#media">Media &amp; Informasi</a>
         <a href="#tentang">Tentang Kami</a>
         <a href="#keunggulan">Keunggulan</a>
         <a href="#paket">Paket Umrah</a>
@@ -49,13 +129,11 @@
       </nav>
 
       <a href="admin/login.html" class="operator-link">
-        Panel Operator
-        <span></span>
+        Panel Operator <span></span>
       </a>
 
     </div>
   </header>
-
 
   <main>
 
@@ -63,8 +141,11 @@
     <section class="hero" id="beranda">
       <div class="hero-background"></div>
       <div class="hero-shade"></div>
-
       <div class="hero-pattern"></div>
+
+      <div class="hero-editorial-index" aria-hidden="true">
+        <span>ST</span><i></i><small>YOUR SACRED JOURNEY</small>
+      </div>
 
       <div class="hero-content reveal">
         <span class="eyebrow hero-eyebrow">
@@ -84,29 +165,121 @@
 
         <div class="hero-actions">
           <a href="#paket" class="button button-gold">
-            Jelajahi Paket Umrah
-            <span></span>
+            Jelajahi Paket Umrah <span></span>
           </a>
-
-          <a href="#tentang" class="button button-outline">
-            Kenali Kami
-          </a>
+          <a href="#media" class="button button-outline">Kenali Kami</a>
         </div>
       </div>
 
       <div class="hero-bottom">
         <span>MAKKAH · MADINAH · INDONESIA</span>
-        <a href="#tentang">GULIR UNTUK MENJELAJAHI ↓</a>
+        <a href="#media">GULIR UNTUK MENJELAJAHI ↓</a>
       </div>
     </section>
 
+    <!-- NEWS TICKER: TEPAT DI BAWAH HERO -->
+    <div class="news-ticker">
+      <div class="ticker-label">INFO TERKINI</div>
+      <div class="ticker-window">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>✦ SELAMAT DATANG DI SAMIRA TRAVEL</span>
+            <span>✦ SAHABAT PERJALANAN IBADAH ANDA</span>
+            <span>✦ INFORMASI PAKET UMRAH TERSEDIA</span>
+            <span>✦ WUJUDKAN PERJALANAN IBADAH ANDA</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span>✦ SELAMAT DATANG DI SAMIRA TRAVEL</span>
+            <span>✦ SAHABAT PERJALANAN IBADAH ANDA</span>
+            <span>✦ INFORMASI PAKET UMRAH TERSEDIA</span>
+            <span>✦ WUJUDKAN PERJALANAN IBADAH ANDA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDIA & INFORMASI -->
+    <section class="media-section section-space" id="media">
+      <div class="media-container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">MEDIA & INFORMASI</span>
+          <h2>Kenali SAMIRA <span>Lebih Dekat</span></h2>
+          <p>Temukan informasi, dokumentasi, dan berbagai tayangan seputar perjalanan serta kegiatan SAMIRA TRAVEL.</p>
+        </div>
+
+        <div class="media-video-grid">
+
+          <article class="media-card reveal">
+            <div class="media-thumbnail">
+              <div class="media-play"></div>
+              <span class="media-label">VIDEO 01</span>
+            </div>
+            <div class="media-card-content">
+              <span class="media-category">PROFIL PERUSAHAAN</span>
+              <h3>Tentang SAMIRA</h3>
+              <p>Kenali SAMIRA TRAVEL, pelayanan, dan komitmen kami dalam menemani perjalanan ibadah Anda.</p>
+              <span class="media-coming">Video segera tersedia</span>
+            </div>
+          </article>
+
+          <article class="media-card reveal">
+            <div class="media-thumbnail media-thumbnail-ciu">
+              <div class="media-play"></div>
+              <span class="media-label">VIDEO 02</span>
+            </div>
+            <div class="media-card-content">
+              <span class="media-category">INFORMASI CIU</span>
+              <h3>Informasi CIU</h3>
+              <p>Saksikan informasi dan dokumentasi kegiatan CIU bersama SAMIRA TRAVEL.</p>
+              <span class="media-coming">Video dan jadwal segera tersedia</span>
+            </div>
+          </article>
+
+          <article class="media-card reveal">
+            <div class="media-thumbnail media-thumbnail-info">
+              <div class="media-play"></div>
+              <span class="media-label">VIDEO 03</span>
+            </div>
+            <div class="media-card-content">
+              <span class="media-category">INFORMASI PERJALANAN</span>
+              <h3>Informasi Jamaah</h3>
+              <p>Nantikan berbagai informasi dan panduan untuk calon jamaah umrah SAMIRA.</p>
+              <span class="media-coming">Video segera tersedia</span>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="media-ciu-info reveal">
+          <div>
+            <span class="eyebrow">INFORMASI KEGIATAN</span>
+            <h3>Informasi CIU</h3>
+            <p>Detail lokasi, hari, tanggal, tahun, dan waktu kegiatan akan ditampilkan di sini.</p>
+          </div>
+          <div class="media-ciu-status">Informasi segera tersedia</div>
+        </div>
+
+        <div class="media-leader reveal">
+          <div class="leader-symbol">
+            <img src="public/images/logo-rj-transparent.png"
+              alt="Logo Raudhatul Jannah Team" class="team-leader-logo">
+          </div>
+          <div class="media-leader-details">
+            <span class="media-category">TEAM LEADER</span>
+            <h3>Dewi RJ MBS</h3>
+            <p>Team Leader SAMIRA TRAVEL</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
 
     <!-- INTRO -->
     <section class="intro section-space" id="tentang">
       <div class="intro-visual reveal">
         <div class="intro-image-main"></div>
         <div class="intro-image-small"></div>
-
         <div class="intro-caption">
           <span class="caption-symbol">✦</span>
           <span>Perjalanan yang penuh makna</span>
@@ -115,228 +288,115 @@
 
       <div class="intro-content reveal">
         <span class="eyebrow">TENTANG SAMIRA TRAVEL</span>
-
-        <h2>
-          Setiap perjalanan memiliki cerita,
-          <span>setiap ibadah memiliki makna.</span>
-        </h2>
-
-        <p>
-          SAMIRA TRAVEL hadir untuk menemani perjalanan ibadah Umrah
-          Anda. Kami percaya bahwa perjalanan menuju Tanah Suci
-          bukan sekadar perjalanan, tetapi sebuah pengalaman spiritual
-          yang berharga.
-        </p>
-
-        <p>
-          Dengan pelayanan yang memperhatikan kenyamanan jamaah,
-          kami ingin membantu Anda menjalani setiap tahapan perjalanan
-          dengan lebih tenang dan terarah.
-        </p>
-
-        <a href="#keunggulan" class="text-link">
-          Kenali pelayanan kami <span>→</span>
-        </a>
+        <h2>Setiap perjalanan memiliki cerita, <span>setiap ibadah memiliki makna.</span></h2>
+        <p>SAMIRA TRAVEL hadir untuk menemani perjalanan ibadah Umrah Anda. Kami percaya bahwa perjalanan menuju Tanah Suci bukan sekadar perjalanan, tetapi sebuah pengalaman spiritual yang berharga.</p>
+        <p>Dengan pelayanan yang memperhatikan kenyamanan jamaah, kami ingin membantu Anda menjalani setiap tahapan perjalanan dengan lebih tenang dan terarah.</p>
+        <a href="#keunggulan" class="text-link">Kenali pelayanan kami <span>→</span></a>
       </div>
     </section>
-
 
     <!-- QUOTE -->
     <section class="quote-section">
       <div class="quote-pattern"></div>
-
       <div class="quote-content reveal">
         <span class="quote-star">✦</span>
-        <p>
-          "Perjalanan terbaik bukan hanya tentang sejauh mana kita pergi,
-          tetapi tentang makna yang kita bawa pulang."
-        </p>
+        <p>"Perjalanan terbaik bukan hanya tentang sejauh mana kita pergi, tetapi tentang makna yang kita bawa pulang."</p>
         <span class="quote-label">SAMIRA TRAVEL</span>
       </div>
     </section>
-
 
     <!-- KEUNGGULAN -->
     <section class="advantages section-space" id="keunggulan">
       <div class="section-heading reveal">
         <span class="eyebrow">MENGAPA SAMIRA TRAVEL</span>
-        <h2>
-          Kenyamanan dalam perjalanan,
-          <span>ketenangan dalam beribadah.</span>
-        </h2>
-        <p>
-          Kami berupaya memberikan pengalaman perjalanan Umrah
-          yang tertata dan berkesan.
-        </p>
+        <h2>Kenyamanan dalam perjalanan, <span>ketenangan dalam beribadah.</span></h2>
+        <p>Kami berupaya memberikan pengalaman perjalanan Umrah yang tertata dan berkesan.</p>
       </div>
 
       <div class="advantage-grid">
-
         <article class="advantage-card reveal">
           <span class="advantage-number">01</span>
           <div class="advantage-icon">✧</div>
           <h3>Pelayanan Jamaah</h3>
-          <p>
-            Mengutamakan keramahan dan perhatian terhadap kebutuhan
-            jamaah selama perjalanan.
-          </p>
+          <p>Mengutamakan keramahan dan perhatian terhadap kebutuhan jamaah selama perjalanan.</p>
         </article>
-
         <article class="advantage-card reveal">
           <span class="advantage-number">02</span>
           <div class="advantage-icon">◇</div>
           <h3>Perjalanan Terencana</h3>
-          <p>
-            Informasi perjalanan disampaikan secara terarah agar
-            jamaah dapat mempersiapkan diri.
-          </p>
+          <p>Informasi perjalanan disampaikan secara terarah agar jamaah dapat mempersiapkan diri.</p>
         </article>
-
         <article class="advantage-card reveal">
           <span class="advantage-number">03</span>
           <div class="advantage-icon">۞</div>
           <h3>Pengalaman Bermakna</h3>
-          <p>
-            Mendukung perjalanan ibadah agar menjadi pengalaman
-            spiritual yang berkesan.
-          </p>
+          <p>Mendukung perjalanan ibadah agar menjadi pengalaman spiritual yang berkesan.</p>
         </article>
-
         <article class="advantage-card reveal">
           <span class="advantage-number">04</span>
           <div class="advantage-icon">✦</div>
           <h3>Informasi Jelas</h3>
-          <p>
-            Memberikan informasi paket dan proses pendaftaran
-            yang mudah dipahami.
-          </p>
+          <p>Memberikan informasi paket dan proses pendaftaran yang mudah dipahami.</p>
         </article>
-
       </div>
     </section>
-
 
     <!-- PAKET -->
     <section class="packages section-space" id="paket">
       <div class="section-heading section-heading-row reveal">
         <div>
           <span class="eyebrow">PILIH PERJALANAN ANDA</span>
-          <h2>
-            Paket perjalanan
-            <span>menuju Tanah Suci.</span>
-          </h2>
+          <h2>Paket perjalanan <span>menuju Tanah Suci.</span></h2>
         </div>
-
-        <p>
-          Temukan pilihan paket Umrah yang tersedia
-          bersama SAMIRA TRAVEL.
-        </p>
+        <p>Temukan pilihan paket Umrah yang tersedia bersama SAMIRA TRAVEL.</p>
       </div>
 
       <div class="package-grid" id="packageGrid">
-        <div class="package-loading">
-          Memuat paket Umrah...
-        </div>
+        <div class="package-loading">Memuat paket Umrah...</div>
       </div>
 
-      <p class="package-note">
-        Informasi harga, fasilitas, dan ketersediaan paket
-        mengikuti data resmi yang ditampilkan oleh SAMIRA TRAVEL.
-      </p>
+      <p class="package-note">Informasi harga, fasilitas, dan ketersediaan paket mengikuti data resmi yang ditampilkan oleh SAMIRA TRAVEL.</p>
     </section>
-
 
     <!-- GALERI -->
     <section class="gallery-section section-space" id="galeri">
       <div class="section-heading reveal">
         <span class="eyebrow">JEJAK PERJALANAN</span>
-        <h2>
-          Dekat dengan tempat
-          <span>yang selalu dirindukan.</span>
-        </h2>
-        <p>
-          Momen dan suasana perjalanan menuju Tanah Suci.
-        </p>
+        <h2>Dekat dengan tempat <span>yang selalu dirindukan.</span></h2>
+        <p>Momen dan suasana perjalanan menuju Tanah Suci.</p>
       </div>
 
       <div class="gallery-grid">
         <div class="gallery-item gallery-large reveal">
-          <img
-            src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=85"
-            alt="Suasana Masjidil Haram"
-            loading="lazy">
-          <div class="gallery-overlay">
-            <span>MAKKAH</span>
-            <h3>Tanah Suci yang dirindukan</h3>
-          </div>
+          <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=85" alt="Suasana Masjidil Haram" loading="lazy">
+          <div class="gallery-overlay"><span>MAKKAH</span><h3>Tanah Suci yang dirindukan</h3></div>
         </div>
-
         <div class="gallery-item reveal">
-          <img
-            src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=85"
-            alt="Arsitektur masjid"
-            loading="lazy">
-          <div class="gallery-overlay">
-            <span>PERJALANAN</span>
-            <h3>Setiap langkah bermakna</h3>
-          </div>
+          <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=85" alt="Arsitektur masjid" loading="lazy">
+          <div class="gallery-overlay"><span>PERJALANAN</span><h3>Setiap langkah bermakna</h3></div>
         </div>
-
         <div class="gallery-item reveal">
-          <img
-            src="https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=85"
-            alt="Suasana ibadah"
-            loading="lazy">
-          <div class="gallery-overlay">
-            <span>IBADAH</span>
-            <h3>Menemukan ketenangan</h3>
-          </div>
+          <img src="https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=85" alt="Suasana ibadah" loading="lazy">
+          <div class="gallery-overlay"><span>IBADAH</span><h3>Menemukan ketenangan</h3></div>
         </div>
       </div>
     </section>
-
 
     <!-- PROCESS -->
     <section class="process-section section-space" id="proses">
       <div class="section-heading reveal">
         <span class="eyebrow">LANGKAH PERJALANAN</span>
-        <h2>
-          Awali perjalanan Anda
-          <span>dengan langkah sederhana.</span>
-        </h2>
-        <p>
-          Proses awal untuk menyampaikan minat dan mendapatkan
-          informasi paket Umrah.
-        </p>
+        <h2>Awali perjalanan Anda <span>dengan langkah sederhana.</span></h2>
+        <p>Proses awal untuk menyampaikan minat dan mendapatkan informasi paket Umrah.</p>
       </div>
 
       <div class="process-grid">
-        <article class="process-item reveal">
-          <span>01</span>
-          <h3>Pilih Paket</h3>
-          <p>Pilih paket Umrah yang ingin Anda ketahui.</p>
-        </article>
-
-        <article class="process-item reveal">
-          <span>02</span>
-          <h3>Isi Pendaftaran</h3>
-          <p>Lengkapi informasi awal melalui formulir pendaftaran.</p>
-        </article>
-
-        <article class="process-item reveal">
-          <span>03</span>
-          <h3>Konfirmasi</h3>
-          <p>Tim SAMIRA TRAVEL akan menghubungi Anda.</p>
-        </article>
-
-        <article class="process-item reveal">
-          <span>04</span>
-          <h3>Persiapan</h3>
-          <p>Dapatkan informasi selanjutnya mengenai perjalanan.</p>
-        </article>
+        <article class="process-item reveal"><span>01</span><h3>Pilih Paket</h3><p>Pilih paket Umrah yang ingin Anda ketahui.</p></article>
+        <article class="process-item reveal"><span>02</span><h3>Isi Pendaftaran</h3><p>Lengkapi informasi awal melalui formulir pendaftaran.</p></article>
+        <article class="process-item reveal"><span>03</span><h3>Konfirmasi</h3><p>Tim SAMIRA TRAVEL akan menghubungi Anda.</p></article>
+        <article class="process-item reveal"><span>04</span><h3>Persiapan</h3><p>Dapatkan informasi selanjutnya mengenai perjalanan.</p></article>
       </div>
     </section>
-
 
     <!-- REGISTRATION -->
     <section class="registration-section section-space" id="pendaftaran">
@@ -344,18 +404,8 @@
 
         <div class="registration-info reveal">
           <span class="eyebrow">MULAI PERJALANAN ANDA</span>
-
-          <h2>
-            Satu langkah kecil
-            <span>menuju perjalanan istimewa.</span>
-          </h2>
-
-          <p>
-            Sampaikan minat Anda melalui formulir berikut.
-            Tim SAMIRA TRAVEL akan menghubungi Anda untuk
-            memberikan informasi selanjutnya.
-          </p>
-
+          <h2>Satu langkah kecil <span>menuju perjalanan istimewa.</span></h2>
+          <p>Sampaikan minat Anda melalui formulir berikut. Tim SAMIRA TRAVEL akan menghubungi Anda untuk memberikan informasi selanjutnya.</p>
           <div class="registration-decoration">
             <span>۞</span>
             <p>Semoga setiap niat baik dimudahkan.</p>
@@ -363,7 +413,6 @@
         </div>
 
         <form id="registrationForm" class="registration-form reveal">
-
           <div class="form-heading">
             <span class="eyebrow">FORMULIR PENDAFTARAN</span>
             <h3>Informasi Calon Jamaah</h3>
@@ -372,33 +421,17 @@
 
           <div class="form-group">
             <label for="regName">Nama Lengkap *</label>
-            <input
-              id="regName"
-              type="text"
-              maxlength="150"
-              placeholder="Masukkan nama lengkap"
-              autocomplete="name"
-              required>
+            <input id="regName" type="text" maxlength="150" placeholder="Masukkan nama lengkap" autocomplete="name" required>
           </div>
 
           <div class="form-group">
             <label for="regEmail">Email</label>
-            <input
-              id="regEmail"
-              type="email"
-              placeholder="nama@email.com"
-              autocomplete="email">
+            <input id="regEmail" type="email" placeholder="nama@email.com" autocomplete="email">
           </div>
 
           <div class="form-group">
             <label for="regPhone">Nomor WhatsApp *</label>
-            <input
-              id="regPhone"
-              type="tel"
-              maxlength="25"
-              placeholder="08xxxxxxxxxx"
-              autocomplete="tel"
-              required>
+            <input id="regPhone" type="tel" maxlength="25" placeholder="08xxxxxxxxxx" autocomplete="tel" required>
           </div>
 
           <div class="form-group">
@@ -410,51 +443,29 @@
 
           <div class="form-group">
             <label for="regNotes">Catatan Tambahan</label>
-            <textarea
-              id="regNotes"
-              rows="4"
-              maxlength="1000"
-              placeholder="Tuliskan pertanyaan atau catatan Anda..."></textarea>
+            <textarea id="regNotes" rows="4" maxlength="1000" placeholder="Tuliskan pertanyaan atau catatan Anda..."></textarea>
           </div>
 
-          <p class="registration-privacy">
-            Data pendaftaran digunakan untuk keperluan pelayanan
-            dan tindak lanjut SAMIRA TRAVEL.
-          </p>
+          <p class="registration-privacy">Data pendaftaran digunakan untuk keperluan pelayanan dan tindak lanjut SAMIRA TRAVEL.</p>
 
           <button type="submit" id="registrationSubmit" class="button button-submit">
-            Kirim Pendaftaran <span>→</span>
+            Lanjut WhatsApp <span>→</span>
           </button>
 
           <p id="registrationMessage" role="status"></p>
-
         </form>
+
       </div>
     </section>
-
 
     <!-- CONTACT -->
     <section class="contact-section" id="kontak">
       <div class="contact-pattern"></div>
-
       <div class="contact-content reveal">
         <span class="eyebrow">SAMIRA TRAVEL</span>
-
-        <h2>
-          Mari mulai perjalanan
-          <span>penuh makna bersama kami.</span>
-        </h2>
-
-        <p>
-          Hubungi tim SAMIRA TRAVEL untuk mendapatkan informasi
-          lebih lanjut mengenai perjalanan Umrah.
-        </p>
-
-        <a
-          href="https://wa.me/6282299921987"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="button button-gold">
+        <h2>Mari mulai perjalanan <span>penuh makna bersama kami.</span></h2>
+        <p>Hubungi tim SAMIRA TRAVEL untuk mendapatkan informasi lebih lanjut mengenai perjalanan Umrah.</p>
+        <a href="https://wa.me/6282299921987" target="_blank" rel="noopener noreferrer" class="button button-gold">
           Hubungi Kami melalui WhatsApp <span></span>
         </a>
       </div>
@@ -462,31 +473,22 @@
 
   </main>
 
-
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-main">
-
       <a href="#beranda" class="brand footer-brand">
-  <img
-    src="public/images/LOGO_SAMIRA_TRAVEL_vyfsb0.png"
-    alt="Logo SAMIRA TRAVEL"
-    class="brand-logo"
-  >
-</a>
+        <img src="public/images/LOGO_SAMIRA_TRAVEL_vyfsb0.png" alt="Logo SAMIRA TRAVEL" class="brand-logo">
+      </a>
 
-      <p>
-        Menemani perjalanan ibadah Anda dengan pelayanan
-        dan pengalaman yang penuh makna.
-      </p>
+      <p>Menemani perjalanan ibadah Anda dengan pelayanan dan pengalaman yang penuh makna.</p>
 
       <div class="footer-links">
+        <a href="#media">Media &amp; Informasi</a>
         <a href="#tentang">Tentang Kami</a>
         <a href="#paket">Paket Umrah</a>
         <a href="#pendaftaran">Pendaftaran</a>
         <a href="#kontak">Kontak</a>
       </div>
-
     </div>
 
     <div class="footer-bottom">
@@ -494,7 +496,6 @@
       <a href="#beranda">Kembali ke atas ↑</a>
     </div>
   </footer>
-
 
   <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

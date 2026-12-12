@@ -215,3 +215,19 @@ loadPackages();
   }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
   items.forEach(el => observer.observe(el));
 })();
+
+
+// SAMIRA PREMIUM LOADER
+(() => {
+  const loader = document.getElementById("samiraLoader");
+  if (!loader) return;
+  const finish = () => {
+    window.setTimeout(() => {
+      loader.classList.add("is-hidden");
+      document.body.classList.remove("is-loading");
+      window.setTimeout(() => loader.remove(), 850);
+    }, 450);
+  };
+  if (document.readyState === "complete") finish();
+  else window.addEventListener("load", finish, { once: true });
+})();
